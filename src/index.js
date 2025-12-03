@@ -1,7 +1,12 @@
 import "./styles.css";
-import ficsitImage from "./images/ficsit.webp";
+import Content from "./views/content.js";
+import TodoAppController from "./controllers/todo-app-controller.js";
 
-console.log("Hello, World!");
-const image = document.createElement("img");
-image.src = ficsitImage;
-document.body.appendChild(image);
+function InitializeApp() {
+  console.log("Initializing app...");
+  const content = Content();
+  document.querySelector("header").after(content);
+  const todoAppController = new TodoAppController();
+}
+
+InitializeApp();

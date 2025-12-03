@@ -1,3 +1,86 @@
+:root {
+  --background-color: #F0F2EF;
+  --header-footer-color: #8C6057;
+  --header-footer-text-color: #F0F2EF;
+  --content-padding: 1em;
+}
+
 body {
-  background-color: rebeccapurple;
+  margin: 0;
+  background-color: var(--background-color);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  grid-row: 1 / span 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--header-footer-color);
+  color: var(--header-footer-text-color);
+}
+
+footer {
+  grid-row: 3 / span 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--header-footer-color);
+  color: var(--header-footer-text-color);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  width: 100vw;
+}
+
+.projects-container {
+  grid-column: 1 / span 1;
+  padding: var(--content-padding);
+}
+
+.todos-container {
+  grid-column: 2 / span 1;
+  padding: var(--content-padding);
+  color: var(--header-footer-color);
+  border-left: 0.5em solid var(--header-footer-color);
+}
+
+.project-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--header-footer-color);
+}
+
+.add-project-button {
+  cursor: pointer;
+  fill: var(--header-footer-color);
+  width: 24px;
+  height: 24px;
+}
+
+.project-list-title {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.project-list-item {
+  padding: var(--content-padding);
+  margin: var(--content-padding);
+  cursor: pointer;
+  border-radius: 10px;
+  background-color: var(--header-footer-color);
+  color: var(--header-footer-text-color);
+  cursor: pointer;
+}
+
+.project-list-item:active {
+  background-color: var(--header-footer-text-color);
+  color: var(--header-footer-color);
 }
